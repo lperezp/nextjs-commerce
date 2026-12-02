@@ -1,8 +1,8 @@
 export default {
+  cacheComponents: true,
+  partialPrefetching: true,
   experimental: {
-    ppr: true,
     inlineCss: true,
-    useCache: true,
   },
   images: {
     dangerouslyAllowSVG: true,

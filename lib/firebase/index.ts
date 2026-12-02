@@ -12,8 +12,8 @@ import {
 } from 'firebase/firestore';
 import { db } from './config';
 import {
-  unstable_cacheLife as cacheLife,
-  unstable_cacheTag as cacheTag,
+  cacheLife,
+  cacheTag,
   revalidateTag,
 } from "next/cache";
 import { cookies } from 'next/headers';

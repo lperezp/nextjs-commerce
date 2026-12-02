@@ -1,9 +1,10 @@
 import { db } from 'lib/firebase/config';
 import { doc, setDoc } from 'firebase/firestore';
-import { NextResponse } from 'next/server';
+import { connection, NextResponse } from 'next/server';
 import { collectionsData, productsData, menusData, pagesData } from 'lib/seed-data';
 
 export async function GET() {
+  await connection();
   console.log('Starting seed process via Client Web SDK endpoints...');
   try {
     // 1. Seed Collections
@@ -41,5 +42,3 @@ export async function GET() {
     );
   }
 }
-
-export const dynamic = 'force-dynamic';
