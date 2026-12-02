@@ -2,7 +2,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build": "next build && firebase crashlytics:sourcemap:upload --project lperezp-ecommerce --app 1:952510572330:web:e9a4c126771727deff2053 --clean --debug .next",
     "start": "next start",
     "prettier": "prettier --write --ignore-unknown .",
     "prettier:check": "prettier --check --ignore-unknown .",

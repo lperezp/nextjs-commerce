@@ -1,4 +1,5 @@
 export default {
+  productionBrowserSourceMaps: true,
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
@@ -8,11 +9,6 @@ export default {
     dangerouslyAllowSVG: true,
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.shopify.com",
-        pathname: "/s/files/**",
-      },
       {
         protocol: "https",
         hostname: "placehold.co",
