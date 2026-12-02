@@ -47,10 +47,27 @@ export async function generateMetadata(props: {
   };
 }
 
-export default async function ProductPage(props: {
+export default function ProductPage(props: {
   params: Promise<{ handle: string }>;
 }) {
-  const params = await props.params;
+  return (
+    <>
+      <div className="mx-auto max-w-(--breakpoint-2xl) px-4">
+        <Suspense fallback={<ProductSkeleton />}>
+          <ProductContent params={props.params} />
+        </Suspense>
+      </div>
+      <Footer />
+    </>
+  );
+}
+
+async function ProductContent({
+  params: paramsPromise,
+}: {
+  params: Promise<{ handle: string }>;
+}) {
+  const params = await paramsPromise;
   const product = await getProduct(params.handle);
 
   if (!product) return notFound();
@@ -80,33 +97,46 @@ export default async function ProductPage(props: {
           __html: JSON.stringify(productJsonLd),
         }}
       />
-      <div className="mx-auto max-w-(--breakpoint-2xl) px-4">
-        <div className="flex flex-col rounded-lg border border-neutral-200 bg-white p-8 md:p-12 lg:flex-row lg:gap-8 dark:border-neutral-800 dark:bg-black">
-          <div className="h-full w-full basis-full lg:basis-4/6">
-            <Suspense
-              fallback={
-                <div className="relative aspect-square h-full max-h-[550px] w-full overflow-hidden" />
-              }
-            >
-              <Gallery
-                images={product.images.slice(0, 5).map((image: Image) => ({
-                  src: image.url,
-                  altText: image.altText,
-                }))}
-              />
-            </Suspense>
-          </div>
-
-          <div className="basis-full lg:basis-2/6">
-            <Suspense fallback={null}>
-              <ProductDescription product={product} />
-            </Suspense>
-          </div>
+      <div className="flex flex-col rounded-lg border border-neutral-200 bg-white p-8 md:p-12 lg:flex-row lg:gap-8 dark:border-neutral-800 dark:bg-black">
+        <div className="h-full w-full basis-full lg:basis-4/6">
+          <Suspense
+            fallback={
+              <div className="relative aspect-square h-full max-h-[550px] w-full overflow-hidden" />
+            }
+          >
+            <Gallery
+              images={product.images.slice(0, 5).map((image: Image) => ({
+                src: image.url,
+                altText: image.altText,
+              }))}
+            />
+          </Suspense>
         </div>
-        <RelatedProducts id={product.id} />
+
+        <div className="basis-full lg:basis-2/6">
+          <Suspense fallback={null}>
+            <ProductDescription product={product} />
+          </Suspense>
+        </div>
       </div>
-      <Footer />
+      <RelatedProducts id={product.id} />
     </>
+  );
+}
+
+function ProductSkeleton() {
+  return (
+    <div className="flex flex-col rounded-lg border border-neutral-200 bg-white p-8 md:p-12 lg:flex-row lg:gap-8 dark:border-neutral-800 dark:bg-black">
+      <div className="h-full w-full basis-full lg:basis-4/6">
+        <div className="relative aspect-square h-full max-h-[550px] w-full animate-pulse rounded-lg bg-neutral-200 dark:bg-neutral-800" />
+      </div>
+      <div className="mt-6 flex basis-full flex-col gap-4 lg:mt-0 lg:basis-2/6">
+        <div className="h-10 w-3/4 animate-pulse rounded bg-neutral-200 dark:bg-neutral-800" />
+        <div className="h-8 w-24 animate-pulse rounded-full bg-neutral-200 dark:bg-neutral-800" />
+        <div className="mt-4 h-24 w-full animate-pulse rounded bg-neutral-200 dark:bg-neutral-800" />
+        <div className="mt-4 h-12 w-full animate-pulse rounded-full bg-neutral-200 dark:bg-neutral-800" />
+      </div>
+    </div>
   );
 }
 
